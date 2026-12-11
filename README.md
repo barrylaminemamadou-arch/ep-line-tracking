@@ -86,7 +86,7 @@ flowchart LR
 ## 快速开始
 
 ```bash
-git clone https://github.com/<your-name>/ep-line-tracking.git
+git clone https://github.com/barrylaminemamadou-arch/ep-line-tracking.git
 cd ep-line-tracking
 ```
 
