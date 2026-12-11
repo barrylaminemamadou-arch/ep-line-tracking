@@ -1,0 +1,34 @@
+# ---------------- 运行产物 / 私有状态（不公开） ----------------
+# state/ 里存放的是实跑录制、控制日志、标定结果、热点凭据，属于现场数据
+state/
+src/state/
+*.avi
+*.csv
+assets/qrcode*
+car_ip.txt
+hotspot.json
+
+# ---------------- 环境与缓存 ----------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv-yolo/
+venv/
+ENV/
+.python-version
+
+# ---------------- 编辑器 / 系统 ----------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------- 其他可能的本地杂物 ----------------
+*.bak
+*.orig
+*.log
+~$*

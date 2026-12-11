@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "model_file": "target6.pt",
+  "model_sha256": "3559e92d7279a028da405cadd6aecd96f109e07b5a461758594328b7b91d2463",
+  "imgsz": 800,
+  "source": {
+    "training_run": "training/runs/robust5_20261204_v1",
+    "file": "weights/best.pt",
+    "embedded_task": "detect",
+    "training_imgsz": 800,
+    "best_epoch": 143,
+    "epochs_run": 193,
+    "training_minutes": 68.3,
+    "pretrained": "yolo11s.pt",
+    "seed": 20261204,
+    "dataset": "training/dataset5_robust.yaml"
+  },
+  "names": {
+    "0": "armored_vehicle",
+    "1": "bridge",
+    "2": "castle",
+    "3": "tank",
+    "4": "tent"
+  },
+  "_names_note": "2026-12-04 鲁棒五类模型的内嵌类别顺序，已用 ultralytics 加载和实际推理链路核对。",
+  "alias": {},
+  "output": {
+    "classes": ["armored_vehicle", "bridge", "castle", "tank", "tent"],
+    "labels_cn": {
+      "armored_vehicle": "装甲车",
+      "bridge": "桥梁",
+      "castle": "地堡",
+      "tank": "坦克",
+      "tent": "帐篷"
+    },
+    "weights": {
+      "armored_vehicle": 4,
+      "bridge": 3,
+      "castle": 2,
+      "tank": 5,
+      "tent": 1
+    },
+    "_weight_note": "PDF 考核口径：帐篷1、地堡2、桥梁3、装甲车4、坦克5；类别 castle 按地堡处理。"
+  },
+  "gate": {
+    "conf": 0.5,
+    "iou": 0.45,
+    "vote_window": 10,
+    "vote_min": 6,
+    "min_box_width_ratio": 0.12,
+    "aspect_ratio": [0.6, 1.4],
+    "blue_ring_hsv": {"h": [100, 130], "s_min": 60, "v_min": 60},
+    "min_blue_frac": 0.10,
+    "_note": "2026-12-04 第一处实车地堡宽 13.75%~14.84%，模型识别正确但被旧 15% 闸门拒绝；最小宽度降为 12%，其余几何、蓝环和多帧投票闸门不变。"
+  },
+  "validation": {
+    "original_val": {"images": 119, "operating_accuracy": 1.0, "mAP50": 1.0, "mAP50_95": 0.98044},
+    "synthetic_stress": {"images": 238, "operating_accuracy": 1.0, "mAP50": 1.0, "mAP50_95": 0.96448},
+    "background_only": {"images": 47, "false_positive": 0},
+    "vehicle_holdout": {"images": 5, "correct": 5},
+    "caveat": "弱光/强光为合成压力图，val 与 train 来自同一拍摄会话；这些结果不替代真实昼夜和场地验收。"
+  },
+  "notes": [
+    "RTX 5070 训练，193 轮早停，最佳第 143 轮；沿用 800 像素推理、CUDA FP16 和 conf=0.5。",
+    "离线原图、强光、弱光各 119 张均正确；47 张无靶背景零误检；五张未训练实车留样均正确。",
+    "部署前权重和元数据保存在同目录 target6_before_robust5_20261204 文件中，可手动回退。"
+  ]
+}
