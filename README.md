@@ -153,6 +153,24 @@ python src/test_finish_fusion.py       # 合成车道 + 黑字 + 已知位置，
 
 ---
 
+## 训练数据
+
+靶纸检测模型（`models/target6.pt`）的五类训练数据集，以压缩包形式发布在 Release 附件：
+
+**[dataset-v1 · ep-line-tracking-dataset-v1.zip](https://github.com/barrylaminemamadou-arch/ep-line-tracking/releases/download/dataset-v1/ep-line-tracking-dataset-v1.zip)**（约 416 MB）
+
+| 内容 | 说明 |
+| --- | --- |
+| `照片1_五类标注_20261204/` | 587 张原始采集图（1280×720）+ Labelme JSON + YOLO txt 标注 |
+| `five_class_robust_20261204/` | 鲁棒增强集 1808 张（train 1451 / val 119 / stress 238），含 `__background` / `__light` 等合成变体 |
+| `training/` | 训练与评测脚本（ultralytics，Python 3.10） |
+
+类别：`0 armored_vehicle` · `1 bridge` · `2 castle` · `3 tank` · `4 tent`（标注范围为整张方形靶纸）
+
+> 图片中拍到的人像区域已做马赛克处理；不含 `.npy` 预处理缓存（约 4 GB，可用 `prepare_robust5.py` 重新生成）。
+
+---
+
 ## 许可
 
 [MIT](LICENSE)
