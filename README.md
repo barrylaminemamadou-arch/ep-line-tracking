@@ -159,6 +159,8 @@ python src/test_finish_fusion.py       # 合成车道 + 黑字 + 已知位置，
 
 **[dataset-v1 · ep-line-tracking-dataset-v1.zip](https://github.com/barrylaminemamadou-arch/ep-line-tracking/releases/download/dataset-v1/ep-line-tracking-dataset-v1.zip)**（约 416 MB）
 
+SHA256：`afed78b130c388a14064c2ba6baa551386d751f298b7e116db7d73c38db18712`
+
 | 内容 | 说明 |
 | --- | --- |
 | `照片1_五类标注_20261204/` | 587 张原始采集图（1280×720）+ Labelme JSON + YOLO txt 标注 |
